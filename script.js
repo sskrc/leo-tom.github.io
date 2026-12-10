@@ -263,7 +263,7 @@ window.onload = () => {
         const [, r, c] = cell.id.split('-');
         worker.postMessage({type: 'move', r: Number(r), c: Number(c)});
     });
-    document.getElementById('versionDiv').innerHTML = 'Version 0.5 · WASM<br> Voice by White CUL<br> Illustration by Grok<br> Sound effect by 効果音ラボ';
+    document.getElementById('versionDiv').innerHTML = 'Version 0.5 · WASM<br> Voice by A.I.VOICE2 TSUNOSE KOTONE<br> illust by GPT-Image<br> Sound effect by 効果音ラボ';
     startGame('*', true);
 };
 window.onresize = () => {
