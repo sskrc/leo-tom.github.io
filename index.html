@@ -1,171 +1,196 @@
+<!DOCTYPE html>
 <html>
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <head prefix="og: http://ogp.me/ns#">
-    <meta property="og:title" content="Casino & Bar Mackerel">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://https://leo-tom.github.io/">
-    <meta property="og:image" content="https://leo-tom.github.io/logo-with-name-small.jpg">
-    <meta property="og:description" content="千葉工業大学津田沼祭に出店するカジノ＆バー、Mackerelの公式サイトです。">
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="32x32">
-    <title>Casino & Bar Mackerel</title>
-    <link rel="stylesheet" href="style.css">
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            const imgs = document.querySelectorAll('.fadeUp');
-            const observer = new IntersectionObserver(entries => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        entry.target.classList.remove('hidden');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            });
-            imgs.forEach(img => observer.observe(img));
-        });
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>まかれるちゃん</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fbd5ca;
+            margin: 0;
+            padding: 0;
+        }
+        @media (max-width: 800px) {
+            #board {
+                border: 3px solid #005a23;
+                background-color: #005a23;
+                position: relative;
+                width: 75.2%;
+            }
+            .topBtn {
+                background-color: #b95966;
+                border: none;
+                color: rgb(0, 0, 0);
+                width: 40%; 
+                height: auto; 
+                font-size: 16px; 
+                margin-top: 10px;"
+                padding: 15px 32px;
+                text-align: center;
+                text-decoration: none;
+                display: inline-block;
+                cursor: pointer;
+            }
+            #progressBar {
+                height: 10px;
+            }
+            #face {
+                position: absolute;
+                top: 40px;
+                height: 30%;
+                min-width: 30%;
+            }
+            #versionDiv{
+                position: absolute;
+                left: 0%;
+                bottom:0% ;
+                font-size: small;
+            }
+            #LinkRef{
+                position: absolute;
+                right: 0%;
+                bottom:0%;
+                font-size: Large;
+            }
+            #leftText{
+                position: relative;
+                font-size: 12px;
+                float: left;
+                color: rgb(0, 0, 0);
+                text-align: left;
+            }
+            #rightText{
+                position: relative;
+                font-size: 12px;
+                float: right;
+                color: rgb(255, 255, 255);
+                text-align: right;
+            }
+        }
+        @media (min-width: 801px) {
+            #board {
+                border: 3px solid #005a23;
+                background-color: #005a23;
+                position: absolute;
+                top: 80px;
+                left: 10%;
+                height: 80.2%;
+            }
+            .topBtn {
+                background-color: #b95966;
+                border: none;
+                color: rgb(0, 0, 0);
+                width: 20%; 
+                height: auto; 
+                font-size: 24px; 
+                margin-top: 20px;"
+                padding: 15px 32px;
+                text-align: center;
+                text-decoration: none;
+                display: inline-block;
+                cursor: pointer;
+            }
+            #progressBar {
+                height: 20px;
+            }
+            #face {
+                position: absolute;
+                right: 5%;
+                top: 80px;
+                width: 30%;
+            }
+            #versionDiv{
+                position: absolute;
+                left: 0%;
+                top:0% ;
+                font-size: small;
+            }
+            #LinkRef{
+                position: absolute;
+                right: 0%;
+                top:0%;
+                font-size: Large;
+            }
+            #leftText{
+                position: relative;
+                font-size: 24px;
+                float: left;
+                color: rgb(0, 0, 0);
+                text-align: left;
+            }
+            #rightText{
+                position: relative;
+                font-size: 24px;
+                float: right;
+                color: rgb(255, 255, 255);
+                text-align: right;
+            }
+        }
+        
+    </style>
+    <script src="board.js"></script>
+    <script src="script.js">       
     </script>
-    </head>
 <body>
-     
-
-    <div class="imgContainer">
-        <img src="back.jpg" alt="Casino & Bar Mackerel" width="">
-        <div class="textOverlay">
-        <img class="fadeUp" src="casinoBar.png" alt="Casino & Bar Mackerel Logo" style="width:100%;">
-        </div>
-    </div>  
-    <div class="fadeUp hidden">
-        <p class="fontSizeLarge">第７７回　津田沼祭―燈―</p>
-        <p class="fontSizeLarge">１０：００〜１７：３０</p>
-        <p class="fontSizeLarge">１１月２１日（土）　１１月２２日（日）</p>
-        <p class="fontSizeMedium">千葉工業大学　津田沼キャンパス　食堂</p>
-        <p class="fontSizeMedium">JR津田沼駅から徒歩２分</p>
-        <p class="fontSizeSmall">〒275-0016 千葉県習志野市津田沼2-17-1</p>
-    </div>
-
-    <div class="fadeUp hidden fontSizeMedium">
-        <br>
-        <a href="https://twitter.com/share?ref_src=twsrc%5Etfw" class="twitter-share-button fadeUp hidden" data-show-count="false" target="_blank">
-            <!-- <img src="x-logo-black.png" style="height: 1em; width: auto;"></img>でシェア--> 
-        </a>
-        <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-        <div class="line-it-button" data-lang="ja" data-type="share-a" data-env="PROD" data-url="https://leo-tom.github.io/" data-color="default" data-size="small" data-count="false" data-ver="3" style="display: none;" target="_blank"></div>
-<script src="https://www.line-website.com/social-plugins/js/thirdparty/loader.min.js" async="async" defer="defer"></script>
-        <!--    
-        <a href="https://line.me/R/share?text="%E3%81%93%E3%81%93%E4%B8%80%E7%B7%92%E3%81%AB%E9%81%8A%E3%81%B3%E3%81%AB%E8%A1%8C%E3%81%8B%E3%81%AA%E3%81%84%EF%BC%9F+https%3A%2F%2Fleo-tom.github.io%2F">LINEで送る</a>
+    <div id="versionDiv"></div>
+    <div id="LinkRef" >Developed by <a href="https://leo-tom.github.io/">Mackerel</a></div>
+    <center id="main">
+    <button onclick="startGame('*');" class="topBtn">先手で始める</button>
+    <button onclick="startGame('o');" class="topBtn" style="color: rgb(255, 255, 255);">後手で始める</button>
+    
+    <div id="board" click="playerInput();">
         
-        -->
     </div>
-   
-    <div class="imgContainer fadeUp hidden">
-        <img src="Maxwell.png" alt="Maxwell" width=""><img>
-        <div class="textOverlayRight">
-            <p class="fontSizeLarge">確率の専門家が提供するカジノ体験</p>
-            <p class="fontSizeMedium">
-                私達の生活は、確率に満ちています。天気予報やAI、<br>
-                私達が日々研究するディジタル通信も、確率論に基づいています。<br>
-                確率という概念の面白さを皆さんと共有したい、<br>
-                そんな思いで、私達はカジノMackerel（マカレル）を出店します。<br>
-                当模擬店では、ブラックジャックとルーレット、バカラを楽しめます。<br>
-                ぜひお立ち寄りください。
-            </p>
-        </div>
-    </div>
+    <img id="face" src="face/normal.jpg">
+    <div id="info">
+        <div id="progressBar"></div>
+        <div id="leftText">わたし</div>
+        <div id="rightText">あなた</div>
+    </div>    
+    </center>
+    <audio id="bgm" src="bgm.mp3" autoplay loop></audio>
+    <audio id="kako" src="kako.mp3"></audio>
+    <audio id="pon" src="pon.mp3"></audio>
+    <audio id="win" src="win.mp3"></audio>
+    <audio id="lose" src="lose.mp3"></audio>
+    <audio id="error" src="error.mp3"></audio>
+    <audio id="kyupi" src="kyupi.mp3"></audio>
 
-    <div class="imgContainer fadeUp hidden">
-        <img src="system.png" alt="system" width=""><img>
-        <div class="textOverlayRight">
-            <p class="fontSizeLarge">システム</p>
-            <p class="fontSizeMedium">
-                プレイ料金は500円から1000円です。<br>
-                ブラックジャックとルーレット、バカラを<br>
-                お楽しみいただけます。<br>
-                チップは、津田沼祭の屋台でご利用いただける券と交換できます。<br>
-                入場は無料ですので、<br>
-                ご気楽にご来店ください。<br>
-            </p>
-        </div>
-    </div>
+    <audio id="win01" src="voice/win01.mp3"></audio>
+    <audio id="win02" src="voice/win02.mp3"></audio>
+    <audio id="win03" src="voice/win03.mp3"></audio>
+    <audio id="lost01" src="voice/lost01.mp3"></audio>
+    <audio id="lost02" src="voice/lost02.mp3"></audio>
+    <audio id="lost03" src="voice/lost03.mp3"></audio>
+    <audio id="start01" src="voice/start01.mp3"></audio>
+    <audio id="start02" src="voice/start02.mp3"></audio>
+    <audio id="start03" src="voice/start03.mp3"></audio>
+    <audio id="putNormal01" src="voice/putNormal01.mp3"></audio>
+    <audio id="putNormal02" src="voice/putNormal02.mp3"></audio>
+    <audio id="putNormal03" src="voice/putNormal03.mp3"></audio>
+    <audio id="putNormal04" src="voice/putNormal04.mp3"></audio>
+    <audio id="putNormal05" src="voice/putNormal05.mp3"></audio>
+    <audio id="putWinning01" src="voice/putWinning01.mp3"></audio>
+    <audio id="putWinning02" src="voice/putWinning02.mp3"></audio>
+    <audio id="putWinning03" src="voice/putWinning03.mp3"></audio>
+    <audio id="putWinning04" src="voice/putWinning04.mp3"></audio>
+    <audio id="putWinning05" src="voice/putWinning05.mp3"></audio>
+    <audio id="putLaughing01" src="voice/putLaughing01.mp3"></audio>
+    <audio id="putLaughing02" src="voice/putLaughing02.mp3"></audio>
+    <audio id="putLaughing03" src="voice/putLaughing03.mp3"></audio>
+    <audio id="putLaughing04" src="voice/putLaughing04.mp3"></audio>
+    <audio id="putLaughing05" src="voice/putLaughing05.mp3"></audio>
+    <audio id="putLosing01" src="voice/putLosing01.mp3"></audio>
+    <audio id="putLosing02" src="voice/putLosing02.mp3"></audio>
+    <audio id="putLosing03" src="voice/putLosing03.mp3"></audio>
+    <audio id="putCrying01" src="voice/putCrying01.mp3"></audio>
+    <audio id="putCrying02" src="voice/putCrying02.mp3"></audio>
+    <audio id="putCrying03" src="voice/putCrying03.mp3"></audio>
 
-    <div class="imgContainer fadeUp hidden">
-        <br>
-        <img src="cards.png" width="" style="opacity: 0.5;"><img>
-        <div class="textOverlayLeft">
-            <p class="fontSizeLarge">ブラックジャック</p>
-            <p class="fontSizeMedium">
-                ディーラーとプレイヤーが対戦します。<br>
-                カードを引き、合計をより21に近づけるゲームです。<br>
-                カジノにあるゲームの中で、<br>
-                ポーカーに次ぐ戦略的なゲームと言われています。<br>
-                詳しいルール説明は、<a href="blackjack.html">こちら</a>をご参照ください。
-            </p>
-        </div>
-    </div>
-
-    <div class="imgContainer fadeUp hidden">
-        <img src="roulette.png" style="opacity: 0.5;" alt="bacarrat" width=""><img>
-        <div class="textOverlayRight">
-            <p class="fontSizeLarge">ルーレット</p>
-            <p class="fontSizeMedium">
-                プレイヤーが自由にベットし、<br>
-                ディーラーがルーレットを回すゲームです。<br>
-                ルーレットの回転が止まったときに、<br>
-                ボールが入ったマスにベットしていた場合、勝利となります。<br>
-                私達のプログラミング・物理学の知識を活かした、<br>
-                本格的なルーレットシミュレータを使って行います。<br>
-            </p>
-        </div>
-    </div>
-
-    <div class="fadeUp hidden">
-        <div class="textOverlayLeft">
-            <p class="fontSizeLarge">Q & A</p>
-            <p class="fontSizeMedium">
-                Q. 未成年でも入店できますか？<br>
-                A. はい、未成年の方でもご入店いただけます。
-            </p>
-            <p class="fontSizeMedium">
-                Q. 初心者なのですが、ルールを教えてもらえますか？<br>
-                A. ご来場いただいた際に、スタッフがルールを説明いたします。初心者大歓迎です。
-            </p>
-            <p class="fontSizeMedium">
-                Q. 予約は必要ですか？<br>
-                A. 必要ございません。ただし、混雑時には入場を制限させていただく場合がございます。ご了承ください。
-            </p>
-            <p class="fontSizeMedium">
-                Q. アクセス方法（JR津田沼駅からの行き方）は？<br>
-                A. 津田沼キャンパスへのアクセス方法は、<a href="https://chibatech.jp/about/institute/access/tsudanuma.html" target="_blank">こちら</a>をご参照ください。<br>
-            </p>
-            <p class="fontSizeMedium">
-                Q. チップとはなんですか？どうやって使いますか？<br>
-                A. チップは、ゲームをプレイするために使用します。<br>
-                払うチップの量に応じて、勝ったときに得られるチップの量が変わります。<br>
-                ただし、負けてしまった場合、チップは戻ってきません。<br><br>
-                また、集めたチップは豪華景品と交換できます。<br>
-                ご来場いただいた際に、スタッフが詳しく説明いたします。
-            </p>
-            <p class="fontSizeMedium">
-                Q. この模擬店は、誰が運営しているんですか？<br>
-                A. 千葉工業大学、情報科学科に在籍する学生が運営しています。
-            </p>
-            <p class="fontSizeMedium">
-                Q. Is English supported?<br>
-                A. Yes, all of our staff speak English. Please feel free to visit us.
-            </p>
-            <p class="fontSizeMedium">
-                Q. スタッフがイケメンでカッコいい！連絡先を教えてくれますか？<br>
-                A. 当模擬店のスタッフはたしかにイケメンですが、スタッフの個人情報の提供は致しかねます。ご了承ください。
-            </p>
-            <p class="fontSizeMedium">
-                Q. カジノって、日本では違法じゃないんですか？<br>
-                A. 当模擬店は、刑法第185条（賭博）および第186条（賭博場開張等図利）には該当しません。<br>
-                当模擬店に違法性はございませんので、ご安心ください。
-            </p>
-        </div>
-    </div>
-        <br>
-        
-
+    <audio id="thinking01" src="voice/thinking01.mp3"></audio>
+    <audio id="thinking02" src="voice/thinking02.mp3"></audio>
+    <audio id="thinking03" src="voice/thinking03.mp3"></audio>
+    <audio id="noMove" src="voice/noMove.mp3"></audio>
 </body>
 </html>
