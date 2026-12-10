@@ -20,6 +20,7 @@ const choose = rng(987);
 const ref = engine(original,false,'o'), fast = engine(accelerated,true,'o');
 let count=0,passes=0,terminals=0;
 const samples=[];
+const endgames=[];
 for(let game=0;game<32;game++){
   const b=new ref.Board();
   let p='*';
@@ -37,6 +38,9 @@ for(let game=0;game<32;game++){
     count++;
     if(b.isGameOver()){terminals++; break;}
     if(!candidates.length){passes++;p=p==='o'?'*':'o';continue;}
+    if (game < 8 && b.countPieces('*') + b.countPieces('o') === 60) {
+      endgames.push([b.cells.slice(), p]);
+    }
     if(game<2 && candidates.length>2 && count%5===0)samples.push([b.cells.slice(),p]);
     const [r,c]=candidates[Math.floor(choose()*candidates.length)];
     b.put(r,c,p); p=p==='o'?'*':'o';
@@ -62,3 +66,33 @@ for (const ai of ['o','*']){
   }
 }
 console.log({count,passes,terminals,searches,referenceMs,fastMs,speedup:referenceMs/fastMs});
+
+// Populate a four-empty endgame one level at a time. Checking a parent
+// repeatedly also exercises the original one-call delay in searched updates.
+for (const ai of ['o', '*']) {
+  const reference = engine(original, false, ai);
+  const cached = engine(accelerated, true, ai);
+  for (const [cells, side] of endgames) {
+    function makeRoot(implementation) {
+      const board = new implementation.Board();
+      board.cells = cells.slice();
+      return new implementation.Node(board, side);
+    }
+    const a = makeRoot(reference), b = makeRoot(cached);
+    let frontier = [[a, b]];
+    while (frontier.length) {
+      const next = [];
+      for (const [left, right] of frontier) {
+        for (let i = 0; i < (left.list?.length ?? 0); i++) {
+          next.push([left.get_a_child(true), right.get_a_child(true)]);
+        }
+      }
+      for (let pass = 0; pass < 3; pass++) {
+        assert.equal(b.iswinGuaranteed(), a.iswinGuaranteed());
+        assert.deepEqual(snapshot(b), snapshot(a));
+      }
+      frontier = next;
+    }
+  }
+}
+console.log('Endgame cache comparisons passed:', endgames.length * 2);

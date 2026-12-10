@@ -135,6 +135,7 @@ function frameUpdate(){
             console.log("depth: ", HEAD.depth);
             console.log(r,c,":",SCORE, RATE,HEAD.list[max_index][2].n_descendant);
             HEAD = HEAD.list[max_index][2];
+            HEAD.detachParent();
             if(currentBoard.isGameOver()){
                 CALL_ENDGAME = true;
                 currentBoard = updateBoard(currentBoard);
@@ -250,6 +251,7 @@ function playerInput(r, c) {
             console.log(JSON.parse(JSON.stringify(HEAD)));
         }
         HEAD = tmp;
+        HEAD.detachParent();
         if(currentBoard.isGameOver()){
             CALL_ENDGAME = true;
             return;

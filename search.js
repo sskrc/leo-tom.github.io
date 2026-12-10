@@ -1,4 +1,7 @@
 class Node{
+    #parent = null;
+    #proofDirty = true;
+
     
     constructor(board, player,depth = -1){
         this.board = board;
@@ -45,6 +48,9 @@ class Node{
     }
     getList(){
         return this.list;
+    }
+    detachParent() {
+        this.#parent = null;
     }
     static normalizeList(scores) {
         let minScore = Infinity;
@@ -168,7 +174,11 @@ class Node{
                     child = new Node(newBoard, this.player,this.depth + 1);
                 }
                 child.self_score = this.estimated_score[chosen_index];
+                child.#parent = this;
                 this.list[chosen_index][2] = child;
+                for (let node = this; node && !node.#proofDirty; node = node.#parent) {
+                    node.#proofDirty = true;
+                }
                 child.newBorn = true;
                 return child;
             }
@@ -379,10 +389,10 @@ class Node{
         this.calculateScore();
     }
     iswinGuaranteed(){
-        if(this.winGuaranteed !== undefined){
+        if(this.winGuaranteed !== undefined || !this.#proofDirty){
             return this.winGuaranteed;
         }
-        this.winGuaranteed = undefined;
+        this.#proofDirty = false;
         let allChildrenAreWinGuaranteed = this.player == AI_CHAR ? false : true;
         let all_null = true;
         this.searched = true;
@@ -396,7 +406,13 @@ class Node{
                 allChildrenAreWinGuaranteed = false;
             }
             all_null = false;
+            const wasSearched = child.searched;
             let result = child.iswinGuaranteed();
+            // The original loop reads searched before asking the child for its
+            // proof. Preserve that one-pass delay on the next call as well.
+            if (wasSearched !== child.searched || (result === undefined && child.#proofDirty)) {
+                this.#proofDirty = true;
+            }
             if(result !== undefined){
                 if(this.player === AI_CHAR){
                     allChildrenAreWinGuaranteed = false;
