@@ -1,5 +1,7 @@
 # リバーシ（WASM + Web Worker）
 
+[GitHub Pagesでリバーシを遊ぶ](https://sskrc.github.io/leo-tom.github.io/)
+
 [元のリバーシ](https://github.com/leo-tom/leo-tom.github.io/tree/91cab739c6d84bb0c010a956816ec3867c61c558/Reversi) を単独で動かせるようにしたものです。画像・音声・クレジットは元版から引き継いでいます。
 
 ## 起動
