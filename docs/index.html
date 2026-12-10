@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>まかれるちゃん</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fbd5ca;
+            margin: 0;
+            padding: 0;
+        }
+        @media (max-width: 800px) {
+            #board {
+                border: 3px solid #005a23;
+                background-color: #005a23;
+                position: relative;
+                width: 75.2%;
+            }
+            .topBtn {
+                background-color: #b95966;
+                border: none;
+                color: rgb(0, 0, 0);
+                width: 40%; 
+                height: auto; 
+                font-size: 16px; 
+                margin-top: 10px;"
+                padding: 15px 32px;
+                text-align: center;
+                text-decoration: none;
+                display: inline-block;
+                cursor: pointer;
+            }
+            #progressBar {
+                height: 10px;
+            }
+            #face {
+                position: absolute;
+                top: 40px;
+                height: 30%;
+                min-width: 30%;
+            }
+            #versionDiv{
+                position: absolute;
+                left: 0%;
+                bottom:0% ;
+                font-size: small;
+            }
+            #LinkRef{
+                position: absolute;
+                right: 0%;
+                bottom:0%;
+                font-size: Large;
+            }
+            #leftText{
+                position: relative;
+                font-size: 12px;
+                float: left;
+                color: rgb(0, 0, 0);
+                text-align: left;
+            }
+            #rightText{
+                position: relative;
+                font-size: 12px;
+                float: right;
+                color: rgb(255, 255, 255);
+                text-align: right;
+            }
+        }
+        @media (min-width: 801px) {
+            #board {
+                border: 3px solid #005a23;
+                background-color: #005a23;
+                position: absolute;
+                top: 80px;
+                left: 10%;
+                height: 80.2%;
+            }
+            .topBtn {
+                background-color: #b95966;
+                border: none;
+                color: rgb(0, 0, 0);
+                width: 20%; 
+                height: auto; 
+                font-size: 24px; 
+                margin-top: 20px;"
+                padding: 15px 32px;
+                text-align: center;
+                text-decoration: none;
+                display: inline-block;
+                cursor: pointer;
+            }
+            #progressBar {
+                height: 20px;
+            }
+            #face {
+                position: absolute;
+                right: 5%;
+                top: 80px;
+                width: 30%;
+            }
+            #versionDiv{
+                position: absolute;
+                left: 0%;
+                top:0% ;
+                font-size: small;
+            }
+            #LinkRef{
+                position: absolute;
+                right: 0%;
+                top:0%;
+                font-size: Large;
+            }
+            #leftText{
+                position: relative;
+                font-size: 24px;
+                float: left;
+                color: rgb(0, 0, 0);
+                text-align: left;
+            }
+            #rightText{
+                position: relative;
+                font-size: 24px;
+                float: right;
+                color: rgb(255, 255, 255);
+                text-align: right;
+            }
+        }
+        
+    </style>
+    <script src="board.js"></script>
+    <script src="script.js">       
+    </script>
+<body>
+    <div id="versionDiv"></div>
+    <div id="LinkRef" >Developed by <a href="https://leo-tom.github.io/">Mackerel</a></div>
+    <center id="main">
+    <button onclick="startGame('*');" class="topBtn">先手で始める</button>
+    <button onclick="startGame('o');" class="topBtn" style="color: rgb(255, 255, 255);">後手で始める</button>
+    
+    <div id="board" click="playerInput();">
+        
+    </div>
+    <img id="face" src="face/normal.jpg">
+    <div id="info">
+        <div id="progressBar"></div>
+        <div id="leftText">わたし</div>
+        <div id="rightText">あなた</div>
+    </div>    
+    </center>
+    <audio id="bgm" src="bgm.mp3" autoplay loop></audio>
+    <audio id="kako" src="kako.mp3"></audio>
+    <audio id="pon" src="pon.mp3"></audio>
+    <audio id="win" src="win.mp3"></audio>
+    <audio id="lose" src="lose.mp3"></audio>
+    <audio id="error" src="error.mp3"></audio>
+    <audio id="kyupi" src="kyupi.mp3"></audio>
+
+    <audio id="win01" src="voice/win01.mp3"></audio>
+    <audio id="win02" src="voice/win02.mp3"></audio>
+    <audio id="win03" src="voice/win03.mp3"></audio>
+    <audio id="lost01" src="voice/lost01.mp3"></audio>
+    <audio id="lost02" src="voice/lost02.mp3"></audio>
+    <audio id="lost03" src="voice/lost03.mp3"></audio>
+    <audio id="start01" src="voice/start01.mp3"></audio>
+    <audio id="start02" src="voice/start02.mp3"></audio>
+    <audio id="start03" src="voice/start03.mp3"></audio>
+    <audio id="putNormal01" src="voice/putNormal01.mp3"></audio>
+    <audio id="putNormal02" src="voice/putNormal02.mp3"></audio>
+    <audio id="putNormal03" src="voice/putNormal03.mp3"></audio>
+    <audio id="putNormal04" src="voice/putNormal04.mp3"></audio>
+    <audio id="putNormal05" src="voice/putNormal05.mp3"></audio>
+    <audio id="putWinning01" src="voice/putWinning01.mp3"></audio>
+    <audio id="putWinning02" src="voice/putWinning02.mp3"></audio>
+    <audio id="putWinning03" src="voice/putWinning03.mp3"></audio>
+    <audio id="putWinning04" src="voice/putWinning04.mp3"></audio>
+    <audio id="putWinning05" src="voice/putWinning05.mp3"></audio>
+    <audio id="putLaughing01" src="voice/putLaughing01.mp3"></audio>
+    <audio id="putLaughing02" src="voice/putLaughing02.mp3"></audio>
+    <audio id="putLaughing03" src="voice/putLaughing03.mp3"></audio>
+    <audio id="putLaughing04" src="voice/putLaughing04.mp3"></audio>
+    <audio id="putLaughing05" src="voice/putLaughing05.mp3"></audio>
+    <audio id="putLosing01" src="voice/putLosing01.mp3"></audio>
+    <audio id="putLosing02" src="voice/putLosing02.mp3"></audio>
+    <audio id="putLosing03" src="voice/putLosing03.mp3"></audio>
+    <audio id="putCrying01" src="voice/putCrying01.mp3"></audio>
+    <audio id="putCrying02" src="voice/putCrying02.mp3"></audio>
+    <audio id="putCrying03" src="voice/putCrying03.mp3"></audio>
+
+    <audio id="thinking01" src="voice/thinking01.mp3"></audio>
+    <audio id="thinking02" src="voice/thinking02.mp3"></audio>
+    <audio id="thinking03" src="voice/thinking03.mp3"></audio>
+    <audio id="noMove" src="voice/noMove.mp3"></audio>
+</body>
+</html>
